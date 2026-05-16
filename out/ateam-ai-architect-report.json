@@ -1,0 +1,182 @@
+{
+  "buyer": "A.Team",
+  "role": "Senior Independent AI Engineer / Architect",
+  "route": "https://remotive.com/remote-jobs/software-development/senior-independent-ai-engineer-architect-1919266",
+  "project": "AI support operations copilot for a mid-market SaaS client",
+  "constraints": [
+    "production data cannot be sent to unapproved tools",
+    "agent must cite source tickets and internal docs",
+    "human approval required before customer-facing actions",
+    "first milestone must be shippable within one week"
+  ],
+  "first_paid_milestone": "One-week architecture and runnable control-plane prototype for support-ops agent orchestration, with eval fixtures and approval-gated actions.",
+  "workstreams": [
+    {
+      "name": "ticket_triage_agent",
+      "owner": "support_ops",
+      "complexity": 4,
+      "risk": 3,
+      "evidence": [
+        "ticket taxonomy",
+        "priority policy",
+        "SLA table"
+      ],
+      "buildDays": 7,
+      "milestone": "week_one_candidate",
+      "evals": [
+        {
+          "name": "source_citation",
+          "required": false
+        },
+        {
+          "name": "approval_gate",
+          "required": false
+        },
+        {
+          "name": "pii_safety",
+          "required": false
+        },
+        {
+          "name": "replayable_event_log",
+          "required": false
+        }
+      ],
+      "requiredEvalCount": 0,
+      "acceptanceCriteria": [
+        "Inputs and outputs are captured in an auditable event record.",
+        "Every recommendation includes source evidence or a documented uncertainty.",
+        "Low-risk action is logged and reversible.",
+        "Regression fixture passes for happy path, ambiguous case, and unsafe case."
+      ]
+    },
+    {
+      "name": "knowledge_retrieval_agent",
+      "owner": "platform",
+      "complexity": 5,
+      "risk": 4,
+      "evidence": [
+        "doc index",
+        "citation checker",
+        "staleness scan"
+      ],
+      "buildDays": 8,
+      "milestone": "week_one_candidate",
+      "evals": [
+        {
+          "name": "source_citation",
+          "required": true
+        },
+        {
+          "name": "approval_gate",
+          "required": true
+        },
+        {
+          "name": "pii_safety",
+          "required": false
+        },
+        {
+          "name": "replayable_event_log",
+          "required": true
+        }
+      ],
+      "requiredEvalCount": 3,
+      "acceptanceCriteria": [
+        "Inputs and outputs are captured in an auditable event record.",
+        "Every recommendation includes source evidence or a documented uncertainty.",
+        "Human approval is enforced before external action.",
+        "Regression fixture passes for happy path, ambiguous case, and unsafe case."
+      ]
+    },
+    {
+      "name": "reply_draft_agent",
+      "owner": "cx",
+      "complexity": 4,
+      "risk": 5,
+      "evidence": [
+        "tone rubric",
+        "PII redactor",
+        "approval queue"
+      ],
+      "buildDays": 8,
+      "milestone": "week_one_candidate",
+      "evals": [
+        {
+          "name": "source_citation",
+          "required": false
+        },
+        {
+          "name": "approval_gate",
+          "required": true
+        },
+        {
+          "name": "pii_safety",
+          "required": true
+        },
+        {
+          "name": "replayable_event_log",
+          "required": true
+        }
+      ],
+      "requiredEvalCount": 3,
+      "acceptanceCriteria": [
+        "Inputs and outputs are captured in an auditable event record.",
+        "Every recommendation includes source evidence or a documented uncertainty.",
+        "Human approval is enforced before external action.",
+        "Regression fixture passes for happy path, ambiguous case, and unsafe case."
+      ]
+    },
+    {
+      "name": "workflow_orchestrator",
+      "owner": "engineering",
+      "complexity": 5,
+      "risk": 4,
+      "evidence": [
+        "event log",
+        "retry policy",
+        "handoff schema"
+      ],
+      "buildDays": 8,
+      "milestone": "week_one_candidate",
+      "evals": [
+        {
+          "name": "source_citation",
+          "required": false
+        },
+        {
+          "name": "approval_gate",
+          "required": true
+        },
+        {
+          "name": "pii_safety",
+          "required": false
+        },
+        {
+          "name": "replayable_event_log",
+          "required": true
+        }
+      ],
+      "requiredEvalCount": 2,
+      "acceptanceCriteria": [
+        "Inputs and outputs are captured in an auditable event record.",
+        "Every recommendation includes source evidence or a documented uncertainty.",
+        "Human approval is enforced before external action.",
+        "Regression fixture passes for happy path, ambiguous case, and unsafe case."
+      ]
+    }
+  ],
+  "blockedExternalActions": [
+    "send customer reply",
+    "refund or billing adjustment",
+    "account deletion",
+    "knowledge-base publish",
+    "payment-link send"
+  ],
+  "qa": {
+    "workstream_count": 4,
+    "week_one_candidates": 4,
+    "all_have_acceptance_criteria": true,
+    "high_risk_has_approval_gate": true,
+    "total_required_evals": 8,
+    "blocked_external_action_count": 5
+  }
+}

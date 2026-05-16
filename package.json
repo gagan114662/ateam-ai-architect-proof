@@ -1,0 +1,10 @@
+{
+  "name": "ateam-ai-architect-proof",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node src/ateamArchitectProof.mjs",
+    "test": "node src/ateamArchitectProof.mjs --assert"
+  }
+}
